@@ -102,12 +102,39 @@ h2.title .hl{color:var(--accent)}
   width:9px;height:9px;background:radial-gradient(circle,#ffffff 0 32%,rgba(255,255,255,.55) 58%,transparent 72%);
   border-radius:50%;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
 
-/* ---------- Act 2 horizontal ---------- */
-#act2{padding:0;overflow:hidden;justify-content:center;
+/* ---------- Act 2 name cards: swipe sideways, page scrolls vertically ---------- */
+#act2{padding:clamp(60px,7vh,84px) 0 clamp(48px,6vh,72px);overflow:hidden;justify-content:center;
   background:linear-gradient(180deg,transparent,rgba(18,32,46,.55) 30%,rgba(18,32,46,.55) 70%,transparent)}
-.hWrap{display:flex;align-items:stretch;gap:clamp(18px,4vw,54px);padding:0 clamp(20px,7vw,110px);width:max-content;will-change:transform}
-.hIntro{width:min(520px,82vw);display:flex;flex-direction:column;justify-content:center;flex:none}
-.nameCard{flex:none;width:min(430px,80vw);min-height:min(560px,72svh);border-radius:8px;outline:1px solid rgba(243,234,216,.16);outline-offset:-9px;padding:38px 34px;
+.hIntro{padding:0 clamp(20px,7vw,110px);margin-bottom:clamp(20px,3vh,32px);
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);
+  column-gap:clamp(28px,5vw,72px);align-items:end}
+.hIntro .kicker{grid-column:1/-1}
+.hIntro h2.title{font-size:clamp(34px,4.6vw,60px);margin-bottom:0;white-space:nowrap}
+.hIntro .lead{max-width:460px;padding-bottom:6px}
+.nameRail{--name-card-w:min(430px,calc(100vw - 88px));
+  position:relative;display:flex;align-items:stretch;gap:clamp(18px,4vw,54px);
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:6px calc((100% - var(--name-card-w))/2) 18px;
+  scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;
+  -webkit-overflow-scrolling:touch;-webkit-user-select:none;user-select:none}
+.nameRail::-webkit-scrollbar{display:none}
+.nameRail.freeScroll{scroll-snap-type:none;scroll-behavior:auto}
+.nameRail.dragging{cursor:grabbing}
+.nameRail:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.nameControls{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px}
+.nameArrow{width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(13,22,34,.5);color:var(--ink);
+  font-size:24px;line-height:1;transition:.25s}
+.nameArrow:hover:not(:disabled),.nameArrow:focus-visible{border-color:var(--gold);color:var(--gold)}
+.nameArrow:disabled{opacity:.32;cursor:default}
+.nameDots{display:flex;align-items:center}
+.nameDot{width:44px;height:46px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.nameDot span{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);transition:.3s}
+.nameDot.active span{background:var(--accent);border-color:var(--accent);transform:scale(1.5);
+  box-shadow:0 0 12px var(--accent)}
+.nameCard{flex:none;scroll-snap-align:center;scroll-snap-stop:always;
+  width:var(--name-card-w);min-height:min(480px,54svh);border-radius:8px;outline:1px solid rgba(243,234,216,.16);outline-offset:-9px;padding:38px 34px;
   background:linear-gradient(160deg,rgba(243,234,216,.1),rgba(13,22,34,.38));
   border:1px solid var(--line);backdrop-filter:blur(8px);position:relative;overflow:hidden;
   display:flex;flex-direction:column;justify-content:flex-end}
@@ -139,8 +166,7 @@ h2.title .hl{color:var(--accent)}
 .flip:hover,.flip:focus-visible{transform:translateY(-3px);border-color:var(--gold);
   box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .flip .ic{font-size:34px;line-height:1.2}
-.flip h3{margin:0 0 4px;font-size:23px}
-.flip p{margin:0;color:var(--muted);line-height:1.75;font-size:14.5px;font-weight:300;overflow-wrap:break-word}
+.flip h3{margin:0;font-size:23px}
 .flip .hint{font-size:11px;letter-spacing:.24em;color:var(--gold);white-space:nowrap}
 
 /* Fullscreen flip overlay: clicking a card flips it open to fill the screen */
@@ -257,11 +283,14 @@ footer{position:relative;z-index:6;text-align:center;padding:34px 20px 90px;colo
   #actNav .lbl{display:none}
   section.act{padding:84px 48px 84px 20px}
   #act5{padding-right:48px}
-  #act2{padding:84px 0}
+  #act2{padding:72px 0 60px}
+  .hIntro{grid-template-columns:1fr;padding:0 48px 0 20px;margin-bottom:20px}
+  .hIntro h2.title{font-size:31px;margin-bottom:8px}
+  .hIntro .lead{padding-bottom:0;line-height:1.8}
+  .nameCard{min-height:min(500px,56svh);padding:34px 28px}
   .flip{height:242px;padding:18px}
   .flip .ic{font-size:28px}
   .flip h3{font-size:20px}
-  .flip p{font-size:13.5px;line-height:1.7}
   .flip .hint{font-size:10.5px;letter-spacing:.16em}
   .floatPetal{width:7px;height:7px}
   #actBadge{display:none}
@@ -270,6 +299,7 @@ footer{position:relative;z-index:6;text-align:center;padding:34px 20px 90px;colo
   .flip{height:276px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){
+  .nameRail{scroll-behavior:auto}
   .marquee .track,.scrollCue .wheel::after{animation:none}
   #cardOverlay.show .overlayFlip,#cardOverlay.closing .overlayFlip{transition:none}
   #cardClose{transition:none}
@@ -313,13 +343,14 @@ footer{position:relative;z-index:6;text-align:center;padding:34px 20px 90px;colo
 
 <!-- ============ 第二幕 ============ -->
 <section class="act" id="act2">
-  <div class="hWrap" id="hWrap">
-    <div class="hIntro">
-      <div class="kicker">Act 02 · The Name</div>
-      <h2 class="title">我的名字，<br>是一朵<span class="hl">蓮</span>。</h2>
-      <p class="lead">三個字，三種祝福。繼續向下捲動，畫面會橫向展開——
-        像翻開一本屬於王瑞蓮的故事書。</p>
-    </div>
+  <div class="hIntro">
+    <div class="kicker">Act 02 · The Name</div>
+    <h2 class="title">我的名字，是一朵<span class="hl">蓮</span>。</h2>
+    <p class="lead">三個字，三種祝福。左右滑動卡片，一個字一個字慢慢看；
+      上下滑動，就能前往其他幕。</p>
+  </div>
+  <div class="nameRail" id="nameRail" tabindex="0" role="region"
+       aria-label="王、瑞、蓮三個字的介紹卡，左右滑動逐字查看">
     <article class="nameCard c1">
       <span class="no">01 / 03</span><span class="big">王</span>
       <h3>王</h3><div class="py">WÁNG</div>
@@ -338,6 +369,15 @@ footer{position:relative;z-index:6;text-align:center;padding:34px 20px 90px;colo
       <p>蓮花出淤泥而不染，象徵純潔與堅韌。在紛擾的世界裡，
         依然保持一顆清澈溫柔的心，靜靜綻放屬於自己的光。</p>
     </article>
+  </div>
+  <div class="nameControls">
+    <button class="nameArrow" id="namePrev" type="button" aria-label="上一個字" disabled>&lsaquo;</button>
+    <div class="nameDots" role="group" aria-label="選擇要看的字">
+      <button class="nameDot active" type="button" data-index="0" aria-label="看「王」" aria-current="true"><span></span></button>
+      <button class="nameDot" type="button" data-index="1" aria-label="看「瑞」"><span></span></button>
+      <button class="nameDot" type="button" data-index="2" aria-label="看「蓮」"><span></span></button>
+    </div>
+    <button class="nameArrow" id="nameNext" type="button" aria-label="下一個字">&rsaquo;</button>
   </div>
 </section>
 
@@ -612,15 +652,10 @@ if(hasGsap && !reduced){
   gsap.to(".heroBg img", {yPercent:14, scale:1.08, ease:"none",
     scrollTrigger:{trigger:"#act1", start:"top top", end:"bottom top", scrub:true}});
 
-  /* Act2 horizontal scroll */
-  var hWrap = document.getElementById("hWrap");
-  var getDist = function(){ return Math.max(0, hWrap.scrollWidth - window.innerWidth + 40); };
-  gsap.to(hWrap, {x:function(){ return -getDist(); }, ease:"none",
-    scrollTrigger:{trigger:"#act2", start:"top top",
-      end:function(){ return "+=" + getDist(); },
-      scrub:1, pin:true, anticipatePin:1, invalidateOnRefresh:true}});
+  /* Act2 cards enter; sideways movement is the rail's own native scroll */
   gsap.utils.toArray(".nameCard").forEach(function(card){
     gsap.from(card, {y:90, rotate:2.5, opacity:0, duration:1, ease:"power3.out", immediateRender:false,
+      clearProps:"transform,opacity",
       scrollTrigger:{trigger:"#act2", start:"top 62%"}});
   });
 
@@ -685,6 +720,119 @@ document.querySelectorAll("#actNav button").forEach(function(b){
   });
 });
 
+/* ================= Act 2 name-card rail =================
+   The rail scrolls sideways on its own (touch swipe / trackpad / drag),
+   snapping to one character card at a time. Vertical gestures and plain
+   vertical wheel are never intercepted, so the page keeps scrolling
+   up and down to the other acts. */
+(function(){
+  var rail = document.getElementById("nameRail");
+  if(!rail) return;
+  var cards = Array.prototype.slice.call(rail.querySelectorAll(".nameCard"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".nameDot"));
+  var prev = document.getElementById("namePrev");
+  var next = document.getElementById("nameNext");
+  var current = 0, ticking = false;
+
+  function targetFor(i){
+    var card = cards[i];
+    return card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2;
+  }
+  function nearestIndex(){
+    var centre = rail.scrollLeft + rail.clientWidth / 2, best = 0, bestDist = Infinity;
+    cards.forEach(function(card, i){
+      var dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - centre);
+      if(dist < bestDist){ bestDist = dist; best = i; }
+    });
+    return best;
+  }
+  function paint(i){
+    current = Math.max(0, Math.min(cards.length - 1, i));
+    dots.forEach(function(dot, di){
+      dot.classList.toggle("active", di === current);
+      if(di === current) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    prev.disabled = current === 0;
+    next.disabled = current === cards.length - 1;
+  }
+  function goTo(i){
+    paint(i);
+    rail.classList.remove("freeScroll", "dragging");
+    rail.scrollTo({left: targetFor(current), behavior: reduced ? "auto" : "smooth"});
+  }
+
+  rail.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      paint(nearestIndex());
+    });
+  }, {passive:true});
+
+  prev.addEventListener("click", function(){ goTo(current - 1); });
+  next.addEventListener("click", function(){ goTo(current + 1); });
+  dots.forEach(function(dot){
+    dot.addEventListener("click", function(){ goTo(parseInt(dot.dataset.index, 10)); });
+  });
+  rail.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ e.preventDefault(); goTo(current + 1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); goTo(current - 1); }
+    else if(e.key === "Home"){ e.preventDefault(); goTo(0); }
+    else if(e.key === "End"){ e.preventDefault(); goTo(cards.length - 1); }
+  });
+
+  /* Horizontal wheel / shift+wheel moves the rail; vertical wheel is
+     left alone so it scrolls the page to the next act. Snap is paused
+     while wheeling, then the rail settles on the nearest card. */
+  var wheelTimer = null;
+  rail.addEventListener("wheel", function(e){
+    var horizontal = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    if(!horizontal) return;
+    e.preventDefault();
+    var delta = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    if(e.deltaMode === 1) delta *= 16;
+    else if(e.deltaMode === 2) delta *= rail.clientWidth;
+    rail.classList.add("freeScroll");
+    rail.scrollLeft += delta;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(function(){ goTo(nearestIndex()); }, 150);
+  }, {passive:false});
+
+  /* Mouse drag for desktop. Touch keeps the browser's own gesture
+     handling, which already tells sideways swipes from vertical ones. */
+  var dragging = false, dragStartX = 0, dragStartLeft = 0, dragStartIndex = 0;
+  rail.addEventListener("pointerdown", function(e){
+    if(e.pointerType !== "mouse" || e.button !== 0) return;
+    dragging = true;
+    dragStartX = e.clientX;
+    dragStartLeft = rail.scrollLeft;
+    dragStartIndex = nearestIndex();
+    rail.classList.add("freeScroll", "dragging");
+    try{ rail.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  rail.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    rail.scrollLeft = dragStartLeft - (e.clientX - dragStartX);
+  });
+  function endDrag(e){
+    if(!dragging) return;
+    dragging = false;
+    var dx = e.clientX - dragStartX;
+    var idx = nearestIndex();
+    if(idx === dragStartIndex && Math.abs(dx) > 56){
+      idx = dragStartIndex + (dx < 0 ? 1 : -1);
+    }
+    goTo(idx);
+  }
+  rail.addEventListener("pointerup", endDrag);
+  rail.addEventListener("pointercancel", endDrag);
+  rail.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+  paint(0);
+})();
+
 /* 2.5D mouse parallax in hero */
 var layers = document.querySelectorAll("#act1 [data-depth]");
 document.getElementById("act1").addEventListener("pointermove", function(e){
@@ -735,10 +883,10 @@ document.getElementById("startBtn").addEventListener("click", function(e){ burst
 
 /* ================= Act 3 flip cards + themes ================= */
 var cards = [
-  {ic:"📱", t:"看看故事", front:"拿著手機，看看故事", back:"手機裡的故事，是我平凡日子裡的小小冒險。一個故事看完，好像又多活了一種人生。"},
-  {ic:"🌍", t:"學點外語", front:"或者，學點外語", back:"學外語像推開一扇窗：窗外是另一個世界，慢慢學、慢慢懂，不急。"},
-  {ic:"🍵", t:"生活單調", front:"平時生活單調", back:"單調也有單調的好——安安靜靜，把日子過成自己舒服的樣子。"},
-  {ic:"🌙", t:"人生之問", front:"偶爾煩惱著……", back:"「我想活出怎樣的人生？」這個問題沒有標準答案，但願意一直問下去，本身就是一種認真。"}
+  {ic:"📱", t:"看看故事", back:"手機裡的故事，是我平凡日子裡的小小冒險。一個故事看完，好像又多活了一種人生。"},
+  {ic:"🌍", t:"學點外語", back:"學外語像推開一扇窗：窗外是另一個世界，慢慢學、慢慢懂，不急。"},
+  {ic:"🍵", t:"生活單調", back:"單調也有單調的好——安安靜靜，把日子過成自己舒服的樣子。"},
+  {ic:"🌙", t:"人生之問", back:"「我想活出怎樣的人生？」這個問題沒有標準答案，但願意一直問下去，本身就是一種認真。"}
 ];
 var flipGrid = document.getElementById("flipGrid");
 var cardOverlay = document.getElementById("cardOverlay");
@@ -788,8 +936,8 @@ cards.forEach(function(c){
   var b = document.createElement("button");
   b.className = "flip"; b.type = "button";
   b.setAttribute("aria-label", c.t + "，點一下翻面展開全螢幕");
-  b.innerHTML = '<span class="ic">'+c.ic+'</span><span><h3>'+c.t+'</h3>' +
-    '<p>'+c.front+'</p></span><span class="hint">點一下展開 →</span>';
+  b.innerHTML = '<span class="ic">'+c.ic+'</span><h3>'+c.t+'</h3>' +
+    '<span class="hint">點一下展開 →</span>';
   b.addEventListener("click", function(e){ openCard(c, b, e); });
   flipGrid.appendChild(b);
 });
